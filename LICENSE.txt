@@ -1,0 +1,16 @@
+Dolist - licence for the free preview
+
+Dolist is made by the Dolist author.
+
+You may use this preview for nothing, at home and at work, on as many computers as you like.
+You may give the unchanged package to others, for nothing.
+
+You may not sell it, rent it out, or charge money for passing it on.
+
+This is a preview. It can have faults and it can change or stop. Keep your own copy of what matters to you.
+
+Dolist comes "as is", without any warranty. As far as the law allows, the author is not liable for any
+damage or loss that comes from using it or from not being able to use it. Rights that the law gives you
+and that cannot be taken away stay yours.
+
+Parts made by others have their own licences: see THIRD-PARTY-NOTICES.md.

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Dolist: Not a to-do list. A dolist.</title>
+  <meta name="description" content="A local Windows desktop app where you and your AI take turns on your list. Your AI keeps it up to date; you decide.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2221%22%20fill%3D%22%230e1116%22%2F%3E%3Cg%20transform%3D%22translate(48%2048)%20scale(0.8)%20translate(-48%20-47)%22%3E%3Cpath%20d%3D%22M37.57%2050.55A17%2017%200%201%200%2037.57%2073.45%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M58.43%2073.45A17%2017%200%201%200%2058.43%2050.55%22%20fill%3D%22none%22%20stroke%3D%22%233cc8f4%22%20stroke-width%3D%2212%22%2F%3E%3Cpath%20d%3D%22M43.5%2014V57.06%22%20fill%3D%22none%22%20stroke%3D%22%23a78bfa%22%20stroke-width%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2243.5%22%20cy%3D%2214%22%20r%3D%226%22%20fill%3D%22%23a78bfa%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand-link" href="#top" aria-label="Dolist home">
+        <svg class="logo-word" role="img" aria-label="Dolist" viewBox="0 0 206 96" height="34" width="73">
+          <linearGradient id="ow" gradientUnits="userSpaceOnUse" x1="37.57" x2="58.43" y1="0" y2="0">
+            <stop stop-color="var(--you)"></stop>
+            <stop offset="1" stop-color="var(--ai)"></stop>
+          </linearGradient>
+          <linearGradient id="uw" gradientUnits="userSpaceOnUse" x1="37.57" x2="58.43" y1="0" y2="0">
+            <stop stop-color="var(--you)"></stop>
+            <stop offset="1" stop-color="var(--ai)"></stop>
+          </linearGradient>
+          <mask id="kw" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+            <path d="M0 0H96V96H0z" fill="#fff"></path>
+            <path d="M37.03 49.96L58.97 74.04" stroke="#000" stroke-width="19.2" fill="none"></path>
+          </mask>
+          <path d="M37.57 50.55A17 17 0 1 0 37.57 73.45" fill="none" stroke="var(--you)" stroke-width="12" stroke-linecap="butt"></path>
+          <path d="M58.43 73.45A17 17 0 1 0 58.43 50.55" fill="none" stroke="var(--ai)" stroke-width="12" stroke-linecap="butt"></path>
+          <g mask="url(#kw)">
+            <path d="M58.97 49.96L37.03 74.04" fill="none" stroke="url(#uw)" stroke-width="12" stroke-linecap="butt"></path>
+          </g>
+          <path d="M43.5 14.0V57.06" fill="none" stroke="var(--you)" stroke-width="12" stroke-linecap="butt"></path>
+          <circle cx="43.5" cy="14.0" r="6.0" fill="var(--you)"></circle>
+          <path d="M37.03 49.96L58.97 74.04" fill="none" stroke="url(#ow)" stroke-width="12" stroke-linecap="butt"></path>
+          <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M105 14V80M124 44V80"></path>
+            <path d="M160 49.500a10.500 9 0 0 0-9.500-5.500h-3a9 9 0 0 0 0 18h5a9 9 0 0 1 0 18h-4a10.500 9 0 0 1-10-6"></path>
+            <path d="M181 27V69.500a10.500 10.500 0 0 0 10.500 10.500h2M172 44h21"></path>
+          </g>
+          <circle cx="124" cy="20" r="7.500" fill="currentColor"></circle>
+        </svg>
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#turns">How it works</a>
+        <a href="#works-with">Works with</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="band band-hero">
+      <div class="wrap split split-center">
+        <div>
+          <div class="duo-key" aria-label="Two players">
+            <span class="turn-tag"><span class="mark-you" aria-hidden="true"></span>You</span>
+            <span class="duo-sep" aria-hidden="true">/</span>
+            <span class="turn-tag"><span class="mark-ai" aria-hidden="true"></span>Your AI</span>
+          </div>
+          <h1>Not a to-do list. A dolist.</h1>
+          <p class="lead">Other to-do apps want to be fed all day. Dolist is a duo for Windows: your AI keeps the list up to date, and you decide.</p>
+          <div class="cta-row">
+            <a class="btn-main" href="#download">Download for Windows</a>
+            <span class="cta-note">Free while in preview, no account</span>
+          </div>
+        </div>
+
+        <figure class="card-figure">
+          <article class="dolist-card" aria-label="Example Dolist card with an AI proposal">
+            <div class="card-head">
+              <svg class="card-ring" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="card-ring-track" cx="12" cy="12" r="9"></circle>
+                <circle class="card-ring-arc" cx="12" cy="12" r="9"></circle>
+              </svg>
+              <div class="card-titles">
+                <p class="card-next">Paint the hallway</p>
+                <p class="card-group">Home</p>
+              </div>
+              <span class="flag">Your turn</span>
+            </div>
+            <div class="aiprop">
+              <p class="aiprop-who"><span class="mark-ai" aria-hidden="true"></span>Your AI proposes 3 small steps</p>
+              <ul class="aiprop-steps">
+                <li>Measure the walls</li>
+                <li>Pick two test colours</li>
+                <li>Buy paint, rollers and tape</li>
+              </ul>
+              <div class="aiprop-actions" aria-label="Proposal choices">
+                <span class="card-btn card-btn-main">Add 3 steps</span>
+                <span class="card-btn card-btn-quiet">Change</span>
+                <span class="card-btn card-btn-quiet">No</span>
+              </div>
+            </div>
+          </article>
+          <figcaption class="card-caption">Example card. Your AI proposes. You take it, change it, or say no.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="turns" class="band" aria-labelledby="turns-title">
+      <div class="wrap">
+        <h2 id="turns-title">You and your AI take turns</h2>
+        <p class="body-copy">One card, one next step, one clear hand-off. No streaks to break and no long forms to fill in.</p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head">
+              <span class="turn-tag"><span class="mark-you" aria-hidden="true"></span>Your turn</span>
+              <span class="step-num">1</span>
+            </div>
+            <h3>Write one card</h3>
+            <p>Catch a thought in one line from any program on Windows. No sorting or setup first.</p>
+          </li>
+          <li class="step">
+            <div class="step-head">
+              <span class="turn-tag"><span class="mark-ai" aria-hidden="true"></span>Its turn</span>
+              <span class="step-num">2</span>
+            </div>
+            <h3>Your AI reads and proposes</h3>
+            <p>Your AI reads your open cards, works beside you, and proposes small steps or a next move.</p>
+          </li>
+          <li class="step">
+            <div class="step-head">
+              <span class="turn-tag"><span class="mark-you" aria-hidden="true"></span>Your turn</span>
+              <span class="step-num">3</span>
+            </div>
+            <h3>You keep the last word</h3>
+            <p>Add the steps, change them in your own words, or say no. One Undo takes back the last move.</p>
+          </li>
+        </ol>
+        <p class="note-line">Dolist does not run its own AI. It works with the AI program you already use.</p>
+      </div>
+    </section>
+
+    <section id="works-with" class="band" aria-labelledby="works-title">
+      <div class="wrap">
+        <h2 id="works-title">Works with</h2>
+        <p class="body-copy">Connect a local AI tool directly, or use copy and paste with any chat.</p>
+        <div class="split section-grid-top">
+          <div class="panel">
+            <span class="turn-tag"><span class="mark-ai" aria-hidden="true"></span>Direct connection</span>
+            <h3>Connect directly</h3>
+            <ul class="tool-list">
+              <li>Claude Code</li>
+              <li>Claude Desktop</li>
+              <li>Codex</li>
+              <li>Gemini CLI</li>
+              <li>VS Code</li>
+              <li>Cursor</li>
+              <li>GitHub Copilot CLI</li>
+              <li>LM Studio</li>
+            </ul>
+            <p>Dolist shows the exact change before writing a config file, keeps a dated backup, and lets you take it back.</p>
+          </div>
+          <div class="panel">
+            <span class="turn-tag"><span class="mark-you" aria-hidden="true"></span>Copy and paste</span>
+            <h3>Every other chat</h3>
+            <p>Microsoft Copilot, ChatGPT or any other: use Copy for my AI on a card, paste it into the chat, and bring the reply back with Paste the answer. Only what you copy goes there.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="band" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <h2 id="pricing-title">What is free, and what is Pro later</h2>
+        <p class="body-copy">Everything in today's app is free while in preview. Nothing is on sale yet.</p>
+        <div class="tier-wrap">
+          <table class="tiers">
+            <thead>
+              <tr>
+                <th scope="col">Tier</th>
+                <th scope="col">Price</th>
+                <th scope="col">What</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Free, for ever</th>
+                <td data-label="Price">0</td>
+                <td data-label="What">Cards, steps, reminders, repeating cards, calendar file (.ics), focus timer, backup, your AI connected, bring your list along, a few styles</td>
+              </tr>
+              <tr>
+                <th scope="row">Pro</th>
+                <td data-label="Price">9.99 a year, or 29 once</td>
+                <td data-label="What">Unlimited boards and gadgets, all styles and own colours, charts, the AI arranges your board, later sync</td>
+              </tr>
+              <tr>
+                <th scope="row">Teams</th>
+                <td data-label="Price">Later</td>
+                <td data-label="What">Shared lists, rights, own server, sign-on</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-line">Planned Pro prices are in US dollars, VAT included. Your AI connection stays in Free. Your cards and export are never locked.</p>
+      </div>
+    </section>
+
+    <section id="privacy" class="band" aria-labelledby="privacy-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="privacy-title">Your cards stay on your computer</h2>
+          <p class="lead">No account. No telemetry. No internet calls from the app.</p>
+          <p class="body-copy">Dolist stores your cards, timers, and settings locally on Windows. There is no Dolist server. An AI you connect can read your open cards, and may send them to its own maker, so its privacy terms count for that part. Connect none, and nothing leaves your computer.</p>
+        </div>
+        <div class="panel">
+          <dl class="fact-list">
+            <div class="fact-item">
+              <dt>No account</dt>
+              <dd>Start writing cards right after opening the app. No sign-up and no e-mail needed.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>No telemetry</dt>
+              <dd>Dolist sends no usage reports, crash pings, or analytics anywhere.</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Local files and backups</dt>
+              <dd>Automatic daily copies stay beside your card file, and you can export a plain text list anytime.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="band" aria-labelledby="faq-title">
+      <div class="wrap split-flip">
+        <div>
+          <h2 id="faq-title">Six honest answers</h2>
+          <p class="body-copy">What to know before you install the preview.</p>
+        </div>
+        <dl class="faq-list">
+          <div class="faq-item">
+            <dt>Why does Windows show a warning?</dt>
+            <dd>The preview build is unsigned, so Windows SmartScreen may warn before running it. Check the published SHA-256 hash before you open the file.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Is Dolist a medical product?</dt>
+            <dd>No. Dolist is a desktop list and focus tool. It is not a medical device or a treatment.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>How do I remove Dolist?</dt>
+            <dd>Quit Dolist from the tray menu. Installed: remove it in Windows Settings, Apps. Portable: turn off Start with Windows if you enabled it, then delete the folder. Remove <code>%LOCALAPPDATA%\focus-app</code> too if you want your cards deleted.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Can my AI change my cards?</dt>
+            <dd>Yes. An AI you connect can read and update cards, and mark one as finished: that is how it keeps the list up to date. Extra steps wait for your yes. Connect only an AI you trust, or connect none.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Where are the cards stored?</dt>
+            <dd>Your cards and settings stay in <code>%LOCALAPPDATA%\focus-app</code> (or the folder set by <code>FOCUS_HOME</code>). Daily backups are kept in the <code>backups</code> folder inside it.</dd>
+          </div>
+          <div class="faq-item">
+            <dt>Which Windows version do I need?</dt>
+            <dd>Windows 11, 64-bit, with Microsoft Edge WebView2, which is normally there already. Windows 10 may work, but we have not tested it.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="download" class="band" aria-labelledby="download-title">
+      <div class="wrap">
+        <div class="download-panel">
+          <h2 id="download-title">Download for Windows</h2>
+          <p class="body-copy">Free while in preview, no account. The program is not signed yet, so Windows may warn you. You can compare the file with the checksums first.</p>
+          <div class="cta-row">
+            <a class="btn-main" href="https://github.com/Sam-AEC/dolist/releases/download/v0.1.0/Dolist-0.1.0-setup.exe">Get the installer</a>
+            <a href="https://github.com/Sam-AEC/dolist/releases/download/v0.1.0/Dolist-0.1.0-portable.zip">Portable zip</a>
+            <a href="https://github.com/Sam-AEC/dolist/releases/download/v0.1.0/SHA256SUMS.txt">Checksums</a>
+          </div>
+          <div class="download-meta">
+            <span class="turn-tag"><span class="mark-you" aria-hidden="true"></span>Preview only</span>
+            <span class="cta-note">Windows 11, 64-bit</span>
+            <span class="cta-note">Unsigned preview build</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-row">
+      <span>Dolist for Windows</span>
+      <span>Local-only. No scripts, no outside fonts, no trackers.</span>
+    </div>
+  </footer>
+</body>
+</html>
