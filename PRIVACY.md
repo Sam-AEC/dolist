@@ -18,6 +18,8 @@ These files are not encrypted by Dolist. Who can use your Windows account can re
 
 - **Clipboard:** read only when you ask for it (new thought with copied text, or pasting).
 - **Computer gadget:** reads processor, memory, battery and free disk space, on this computer only.
+- **AI numbers:** off until you press "Show numbers". Then it reads only the usage numbers, on this computer: from the
+  end of the newest Codex session file, and from the numbers that the status line of Claude Code keeps.
 - **Start with Windows:** if you switch it on, one value in your own part of the registry.
 - **Connect your AI:** if you press it, Dolist adds one entry to the settings file of that AI program and keeps a copy
   of the file as it was beside it.
